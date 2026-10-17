@@ -3,6 +3,12 @@
 All notable changes to cs-sync are documented here. Versions follow
 `v<major>.<minor>.<patch>`; see the git tags for the full history.
 
+## v3.3.1 (2026-10-18)
+
+### Security
+
+- Rebuilt with Go 1.27.2 (fixes in crypto/tls, net/http, net/textproto, html/template, os and the go command). No functional changes.
+
 ## v3.3.0 (2026-10-14)
 
 ### Changed
