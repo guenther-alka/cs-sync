@@ -14,6 +14,16 @@ import (
 // ExcludedTopLevel is skipped at the sync root (state store, never synced).
 const ExcludedTopLevel = ".backupdata"
 
+// IsTeamACL reports whether rel (slash path) is a per-file ACL store of the cs-team SMB
+// server: <share>/.csteam/acl.json and its sidecar, journal and backups (cs-team 0.85).
+// cs-sync keeps folder ACLs only, so these file ACLs are neither copied nor deleted.
+// Everything else in .csteam (the cs-team data of CS_DIR) is synced as before.
+func IsTeamACL(rel string) bool {
+	parts := strings.Split(rel, "/")
+	n := len(parts)
+	return n >= 2 && strings.EqualFold(parts[n-2], ".csteam") && strings.HasPrefix(strings.ToLower(parts[n-1]), "acl.json")
+}
+
 // Scan walks root recursively and returns a Tree of relative paths.
 // Folder ACLs are NOT read here (too expensive to call getfacl/nfs4_getfacl
 // for every directory on every scan) -- callers that need current folder
@@ -43,6 +53,10 @@ func Scan(root string) (model.Tree, error) {
 			if d.IsDir() {
 				return filepath.SkipDir
 			}
+			return nil
+		}
+
+		if !d.IsDir() && IsTeamACL(rel) {
 			return nil
 		}
 

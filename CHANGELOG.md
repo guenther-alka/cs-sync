@@ -3,6 +3,12 @@
 All notable changes to cs-sync are documented here. Versions follow
 `v<major>.<minor>.<patch>`; see the git tags for the full history.
 
+## v3.4.0 (2026-12-13)
+
+### Changed
+
+- The per-file ACL stores of the cs-team SMB server (`.csteam/acl.json*` in a share) are no longer synced: cs-sync keeps folder ACLs only.
+
 ## v3.3.1 (2026-10-18)
 
 ### Security
